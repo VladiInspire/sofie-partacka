@@ -67,8 +67,14 @@ export default function Chat({ apiKey, onReset }: Props) {
           if (line.startsWith('data: ')) {
             const data = line.slice(6)
             if (data === '[DONE]') continue
+            let parsed: { delta?: string; error?: string }
             try {
-              const parsed = JSON.parse(data)
+              parsed = JSON.parse(data)
+            } catch {
+              continue
+            }
+            if (parsed.error) throw new Error(parsed.error)
+            {
               if (parsed.delta) {
                 fullText += parsed.delta
                 setMessages(prev => {
@@ -77,7 +83,7 @@ export default function Chat({ apiKey, onReset }: Props) {
                   return updated
                 })
               }
-            } catch {}
+            }
           }
         }
       }

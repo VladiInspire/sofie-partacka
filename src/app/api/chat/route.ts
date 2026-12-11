@@ -50,8 +50,8 @@ export async function POST(req: NextRequest) {
     async start(controller) {
       try {
         const anthropicStream = await client.messages.stream({
-          model: 'claude-sonnet-4-5',
-          max_tokens: 1024,
+          model: 'claude-sonnet-5-5',
+          max_tokens: 8000,
           system: SYSTEM_PROMPT,
           messages: messages.length === 0
             ? [{ role: 'user', content: 'Zahaj konverzaci — představ se a zeptej se kde jsem ve studiu a co potřebuji.' }]
